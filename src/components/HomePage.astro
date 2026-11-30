@@ -481,18 +481,30 @@ const dayCss = c.day.rows
   /* Sticky story */
   .story-step { padding: 3.5rem 0; }
   @media (min-width: 1024px) {
-    .story-step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; padding: 0; opacity: 0.25; transition: opacity 0.5s; }
+    .story-step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; padding: 0; opacity: 0.25; transform: translateY(8px); transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
     .story[data-step='0'] .story-step[data-i='0'],
     .story[data-step='1'] .story-step[data-i='1'],
-    .story[data-step='2'] .story-step[data-i='2'] { opacity: 1; }
+    .story[data-step='2'] .story-step[data-i='2'] { opacity: 1; transform: none; }
     .story-stage { position: relative; }
     .story-sticky { position: sticky; top: 12vh; height: 76vh; display: flex; align-items: center; justify-content: center; }
-    .story-screen { position: absolute; opacity: 0; transform: translateY(30px) scale(0.96); transition: opacity 0.55s, transform 0.7s cubic-bezier(0.3, 0.8, 0.2, 1); }
+    /* Screens cross-fade: the old one drifts up and out, the new one rises in from below
+       (and the other way round when scrolling back up). */
+    .story-screen {
+      position: absolute; opacity: 0; transform: translateY(48px) scale(0.97); filter: blur(6px);
+      transition: opacity 0.45s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+      will-change: opacity, transform;
+    }
+    .story[data-step='1'] .story-screen[data-s='0'],
+    .story[data-step='2'] .story-screen[data-s='0'],
+    .story[data-step='2'] .story-screen[data-s='1'] { transform: translateY(-48px) scale(0.97); }
     .story[data-step='0'] .story-screen[data-s='0'],
     .story[data-step='1'] .story-screen[data-s='1'],
-    .story[data-step='2'] .story-screen[data-s='2'] { opacity: 1; transform: none; }
+    .story[data-step='2'] .story-screen[data-s='2'] {
+      opacity: 1; transform: none; filter: none;
+      transition: opacity 0.7s ease 0.15s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, filter 0.6s ease 0.15s;
+    }
     .story-dots { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
-    .story-dots span { width: 8px; height: 8px; border-radius: 99px; background: var(--line); transition: height 0.4s, background 0.4s; }
+    .story-dots span { width: 8px; height: 8px; border-radius: 99px; background: var(--line); transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.5s ease; }
     .story[data-step='0'] .story-dots [data-s='0'],
     .story[data-step='1'] .story-dots [data-s='1'],
     .story[data-step='2'] .story-dots [data-s='2'] { height: 28px; background: var(--orange); }
@@ -568,6 +580,7 @@ const dayCss = c.day.rows
     .js .note p { clip-path: none; transition: none; }
     .note, .pain-art:hover .note { transition: none; }
     .js .typing { display: none; }
+    .story-step, .story .story-screen { transform: none !important; filter: none !important; transition: opacity 0.3s !important; }
   }
 </style>
 

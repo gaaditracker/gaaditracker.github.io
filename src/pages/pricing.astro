@@ -237,8 +237,7 @@ const phone = site.contactPhone;
         </dl>
       </div>
 
-      <form id="ent-form" action={site.formspreeEndpoint} method="POST" class="grid gap-5" novalidate>
-        <input type="hidden" name="_subject" value="Enterprise pricing enquiry" />
+      <form id="ent-form" action={`mailto:${site.contactEmail}`} method="post" enctype="text/plain" data-email={site.contactEmail} class="grid gap-5" novalidate>
         <div class="grid gap-5 sm:grid-cols-2">
           <div><label for="e-name" class="font-semibold">Your name</label><input id="e-name" name="name" autocomplete="name" required class={field} /></div>
           <div><label for="e-phone" class="font-semibold">Phone</label><input id="e-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="98xxx xxxxx" class={field} /></div>
@@ -254,10 +253,9 @@ const phone = site.contactPhone;
             <option>Cab</option><option>Auto</option><option>Lorry / truck</option><option>Van / bus</option><option>Mixed</option>
           </select>
         </div>
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         <div>
           <button type="submit" class="btn btn-primary w-full sm:w-auto">Get my price</button>
-          <p class="mt-3 text-[0.875rem] text-muted">We use your details only to call you back. See our <a class="link" href={url('/privacy-policy')}>privacy policy</a>.</p>
+          <p class="mt-3 text-[0.875rem] text-muted">This opens your email app with your details filled in. We use them only to call you back. See our <a class="link" href={url('/privacy-policy')}>privacy policy</a>.</p>
         </div>
         <div id="ent-status" role="status" aria-live="polite" class="hidden rounded-xl p-4"></div>
       </form>
@@ -404,6 +402,7 @@ const phone = site.contactPhone;
 </style>
 
 <script>
+  import { mailForm } from '../scripts/mail-form';
   import { pricing } from '../data/pricing';
   const { freeVehicles: FREE, perMonth: PM, perYear: PY, fleetMax: MAX_FLEET, sliderMax: MAX } = pricing;
   const fmt = (n: number) => Math.round(n).toLocaleString('en-IN');
@@ -525,33 +524,11 @@ const phone = site.contactPhone;
     });
   });
 
-  // ── Enterprise form
-  const form = document.getElementById('ent-form') as HTMLFormElement;
-  const status = document.getElementById('ent-status') as HTMLDivElement;
-  const show = (ok: boolean, msg: string) => {
-    status.className = `rounded-xl p-4 font-semibold ${ok ? 'bg-[#e7f6ec] text-[#14532d]' : 'bg-[#fde8e8] text-[#7f1d1d]'}`;
-    status.textContent = msg;
-  };
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      show(false, 'Please fill in your name, phone, city, number of vehicles and vehicle type.');
-      form.querySelector<HTMLElement>(':invalid')?.focus();
-      return;
-    }
-    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    try {
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
-      show(true, 'Thanks. We have your details and will call you back on the next working day with a price for your fleet.');
-    } catch {
-      show(false, 'That didn’t go through. Check your connection and try again, or call us on the number shown.');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Get my price';
-    }
+  // ── Enterprise form: opens a pre-filled email
+  mailForm(document.getElementById('ent-form') as HTMLFormElement, document.getElementById('ent-status')!, {
+    subject: 'Enterprise pricing enquiry: Gaadi Tracker',
+    intro: 'Hi, I’d like Enterprise pricing for my fleet.',
+    invalid: 'Please fill in your name, phone, city, number of vehicles and vehicle type.',
+    opened: 'Your email app should open with your details ready. Press Send there and we’ll call you back with a price. If nothing opened, write to info@hangoutech.com.',
   });
 </script>

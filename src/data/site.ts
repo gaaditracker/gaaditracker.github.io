@@ -17,13 +17,12 @@ export const site = {
   /** Show dashed outlines and labels on screenshot, photo and testimonial slots. Set false at launch. */
   showPlaceholders: false,
 
-  contactEmail: 'support@gaaditracker.in', // PLACEHOLDER
+  contactEmail: 'info@hangoutech.com',
   /** Where the "Book a free demo" form sends its email. */
   demoEmail: 'info@hangoutech.com',
   contactPhone: '+91 00000 00000', // PLACEHOLDER
   contactHours: 'Monday to Saturday, 10 am to 6 pm', // PLACEHOLDER
   contactWhatsApp: '', // PLACEHOLDER: e.g. '919000000000' (digits only). Empty hides the link.
-  formspreeEndpoint: 'https://formspree.io/f/REPLACE_ME', // PLACEHOLDER
 
   ga4Id: '', // PLACEHOLDER: e.g. 'G-XXXXXXXXXX'. Empty means no analytics script at all.
   searchConsoleToken: '', // PLACEHOLDER: content of the google-site-verification meta tag.

@@ -73,7 +73,7 @@ HOW TO START
 
 Fleet management app, taxi fleet management, cab owner app, driver hisab, driver commission, auto rickshaw owner, truck fleet management, vehicle expense tracker, fuel expense tracker, road tax reminder.
 
-Questions: support@gaaditracker.in · gaaditracker.in
+Questions: info@hangoutech.com · gaaditracker.in
 ```
 
 > Keep the keyword line at the end short and natural, or drop it if Play review flags it. Replace the email if it changes.
@@ -145,7 +145,7 @@ You need a login from your vehicle owner to use this app. Owners: install Gaadi 
 
 Driver hisab app, Uber Ola driver earnings tracker, fuel expense tracker, gaadi hisab app.
 
-Questions: support@gaaditracker.in · gaaditracker.in
+Questions: info@hangoutech.com · gaaditracker.in
 ```
 
 **Screenshot captions** (8)

@@ -24,11 +24,11 @@ While `showPlaceholders: true` in `src/data/site.ts`, every slot below that appe
 
 ## Settings in `src/data/site.ts`
 
-- [ ] `contactEmail` (currently `support@gaaditracker.in`)
+- [x] `contactEmail`: `info@hangoutech.com`
 - [ ] `contactPhone` (currently `+91 00000 00000`)
 - [ ] `contactHours`
 - [ ] `contactWhatsApp` (optional; empty hides it)
-- [ ] `formspreeEndpoint`: create a form at formspree.io and paste its URL
+- [x] Forms: contact, Enterprise and demo forms open a pre-filled email to `contactEmail` / `demoEmail` (no form service needed)
 - [ ] `ga4Id`: Google Analytics 4 measurement ID. Empty = no analytics at all
 - [ ] `searchConsoleToken`: Google Search Console HTML-tag verification value
 - [ ] `social`: profile URLs (also used in the Organization `sameAs`)

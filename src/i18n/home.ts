@@ -40,9 +40,9 @@ export const home = {
       steps: [
         {
           tag: '01 · Km',
-          title: 'Km can’t lie.',
-          text: 'Odometer in. Odometer out. Every shift checked against the last reading.',
-          fact: '48,150? Blocked. Last reading was 48,210.',
+          title: 'Every km, on record.',
+          text: 'Odometer at the start, odometer at the end. Each reading is checked against the last one, so the numbers always add up.',
+          fact: '48,150? Check again. Last reading was 48,210.',
         },
         {
           tag: '02 · Hisab',
@@ -165,9 +165,9 @@ export const home = {
       steps: [
         {
           tag: '01 · km',
-          title: 'km झूठ नहीं बोलती।',
-          text: 'शिफ़्ट शुरू पर km, ख़त्म पर km। हर बार पिछली रीडिंग से जांच।',
-          fact: '48,150? नहीं चलेगा। पिछली रीडिंग 48,210 थी।',
+          title: 'हर km, रिकॉर्ड में।',
+          text: 'शिफ़्ट शुरू पर km, ख़त्म पर km। हर रीडिंग पिछली से मिलाई जाती है, ताकि हिसाब हमेशा सही बैठे।',
+          fact: '48,150? एक बार फिर देखें। पिछली रीडिंग 48,210 थी।',
         },
         {
           tag: '02 · हिसाब',

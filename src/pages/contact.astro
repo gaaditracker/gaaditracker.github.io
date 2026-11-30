@@ -12,7 +12,7 @@ const field = 'mt-1.5 block w-full min-h-[48px] rounded-xl border-[1.5px] border
     answer="Questions about setting up your fleet, driver logins, pricing, or something not working in the app. We reply on working days." />
 
   <div class="wrap grid gap-14 pb-8 lg:grid-cols-[1.4fr_1fr]">
-    <form id="contact-form" action={site.formspreeEndpoint} method="POST" class="grid max-w-xl gap-5" novalidate>
+    <form id="contact-form" action={`mailto:${site.contactEmail}`} method="post" enctype="text/plain" data-email={site.contactEmail} class="grid max-w-xl gap-5" novalidate>
       <div>
         <label for="name" class="font-semibold">Your name</label>
         <input id="name" name="name" autocomplete="name" required class={field} />
@@ -24,7 +24,7 @@ const field = 'mt-1.5 block w-full min-h-[48px] rounded-xl border-[1.5px] border
         </div>
         <div>
           <label for="email" class="font-semibold">Email <span class="font-normal text-muted">(optional)</span></label>
-          <input id="email" name="_replyto" type="email" autocomplete="email" class={field} />
+          <input id="email" name="email" type="email" autocomplete="email" class={field} />
         </div>
       </div>
       <div>
@@ -37,10 +37,9 @@ const field = 'mt-1.5 block w-full min-h-[48px] rounded-xl border-[1.5px] border
         <label for="message" class="font-semibold">Message</label>
         <textarea id="message" name="message" rows="5" required class={`${field} min-h-[8rem]`}></textarea>
       </div>
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
       <div>
         <button type="submit" class="btn btn-primary w-full sm:w-auto">Send message</button>
-        <p class="mt-3 text-[0.875rem] text-muted">We use your details only to reply. See our <a class="link" href={url('/privacy-policy')}>privacy policy</a>.</p>
+        <p class="mt-3 text-[0.875rem] text-muted">This opens your email app with your message filled in. We use your details only to reply. See our <a class="link" href={url('/privacy-policy')}>privacy policy</a>.</p>
       </div>
       <div id="form-status" role="status" aria-live="polite" class="hidden rounded-xl p-4"></div>
     </form>
@@ -70,33 +69,11 @@ const field = 'mt-1.5 block w-full min-h-[48px] rounded-xl border-[1.5px] border
 </Base>
 
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-  const status = document.getElementById('form-status') as HTMLDivElement;
-  const show = (ok: boolean, msg: string) => {
-    status.className = `rounded-xl p-4 font-semibold ${ok ? 'bg-[#e7f6ec] text-[#14532d]' : 'bg-[#fde8e8] text-[#7f1d1d]'}`;
-    status.textContent = msg;
-  };
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      const bad = form.querySelector<HTMLElement>(':invalid');
-      show(false, 'Please fill in your name, phone and message.');
-      bad?.focus();
-      return;
-    }
-    const btn = form.querySelector('button') as HTMLButtonElement;
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    try {
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
-      show(true, 'Thanks. Your message is with us and we’ll get back to you on the next working day at the latest.');
-    } catch {
-      show(false, 'That didn’t go through. Check your connection and try again, or email us directly.');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Send message';
-    }
+  import { mailForm } from '../scripts/mail-form';
+  mailForm(document.getElementById('contact-form') as HTMLFormElement, document.getElementById('form-status')!, {
+    subject: 'Message from the Gaadi Tracker website',
+    intro: 'Hi Gaadi Tracker team,',
+    invalid: 'Please fill in your name, phone and message.',
+    opened: 'Your email app should open with your message ready. Press Send there. If nothing opened, write to info@hangoutech.com.',
   });
 </script>
