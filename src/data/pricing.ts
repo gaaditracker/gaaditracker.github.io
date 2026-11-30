@@ -41,7 +41,7 @@ export const plans = [
     price: '₹0',
     unit: 'forever',
     line: 'For an owner with one or two gaadis.',
-    cta: { label: 'Start free', href: '#download' },
+    cta: { label: 'Book a free demo', href: '#demo' },
     lead: '',
     items: [
       'Up to 2 vehicles',
@@ -58,7 +58,7 @@ export const plans = [
     price: inr(pricing.perMonth),
     unit: 'per vehicle / month',
     line: `First 2 vehicles always free. Or ${inr(pricing.perYear)} per vehicle a year.`,
-    cta: { label: `Start ${pricing.trialDays}-day free trial`, href: '#download' },
+    cta: { label: 'Book a free demo', href: '#demo' },
     lead: 'Everything in Free, plus:',
     items: [
       'All 4 driver pay rules: percentage, slab, daily rent, salary',

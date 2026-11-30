@@ -1,4 +1,4 @@
-import { site, playStoreListing } from './site';
+import { site } from './site';
 
 const abs = (path: string) => site.url + (path === '/' ? '/' : path);
 
@@ -11,7 +11,7 @@ export const organization = () => ({
   logo: { '@type': 'ImageObject', url: `${site.url}/logo.png`, width: 1024, height: 1024 },
   description: site.description,
   email: site.contactEmail,
-  sameAs: [playStoreListing('owner'), playStoreListing('driver'), ...site.social],
+  sameAs: [...site.social],
 });
 
 export const apps = () =>
@@ -26,8 +26,6 @@ export const apps = () =>
       k === 'owner'
         ? 'Owner app of Gaadi Tracker. See live shifts, approve driver changes, set driver pay rules, get road tax and service reminders, and export reports by vehicle, driver, platform or date.'
         : 'Driver app of Gaadi Tracker. Start and end shifts with odometer readings, add earnings, fuel, FASTag and expenses, see your balance with the owner. Works offline.',
-    downloadUrl: playStoreListing(k),
-    installUrl: playStoreListing(k),
     inLanguage: ['en-IN', 'ta-IN', 'hi-IN'],
     countriesSupported: 'IN',
     publisher: { '@id': `${site.url}/#org` },

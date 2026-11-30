@@ -18,6 +18,8 @@ export const site = {
   showPlaceholders: false,
 
   contactEmail: 'support@gaaditracker.in', // PLACEHOLDER
+  /** Where the "Book a free demo" form sends its email. */
+  demoEmail: 'info@hangoutech.com',
   contactPhone: '+91 00000 00000', // PLACEHOLDER
   contactHours: 'Monday to Saturday, 10 am to 6 pm', // PLACEHOLDER
   contactWhatsApp: '', // PLACEHOLDER: e.g. '919000000000' (digits only). Empty hides the link.
@@ -43,17 +45,6 @@ export const site = {
 } as const;
 
 export type AppKey = keyof typeof site.apps;
-
-export function playUrl(app: AppKey, campaign: string, lang: 'en' | 'hi' = 'en') {
-  const id = site.apps[app].packageId;
-  const referrer = encodeURIComponent(
-    `utm_source=website&utm_medium=${campaign}&utm_campaign=${app}_install&utm_content=${lang}`,
-  );
-  return `https://play.google.com/store/apps/details?id=${id}&hl=${lang === 'hi' ? 'hi' : 'en_IN'}&referrer=${referrer}`;
-}
-
-export const playStoreListing = (app: AppKey) =>
-  `https://play.google.com/store/apps/details?id=${site.apps[app].packageId}`;
 
 /** Dates shown as "Last updated" on guides. */
 export const formatDate = (d: Date, lang: 'en' | 'hi' = 'en') =>

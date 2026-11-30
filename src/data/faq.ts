@@ -35,7 +35,7 @@ export const faqGroups: { title: string; items: QA[] }[] = [
       },
       {
         q: 'Is there an iPhone version?',
-        a: 'Not at the moment. Gaadi Tracker Owner and Gaadi Tracker Driver are Android apps, available on Google Play. Most drivers in Indian fleets use Android phones, so that is where we started. If you need iPhone support for the owner app, write to us from the contact page so we know there is demand.',
+        a: 'Not at the moment. Gaadi Tracker Owner and Gaadi Tracker Driver are Android apps. Book a free demo from this website and we will set you up with both apps. Most drivers in Indian fleets use Android phones, so that is where we started. If you need iPhone support for the owner app, write to us from the contact page so we know there is demand.',
       },
     ],
   },

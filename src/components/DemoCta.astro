@@ -1,0 +1,11 @@
+---
+/** Hero call to action: one button to the #demo form (free demo and onboarding). */
+import type { Lang } from '../i18n/ui';
+interface Props { lang?: Lang; class?: string }
+const { lang = 'en', class: cls = '' } = Astro.props;
+const hi = lang === 'hi';
+---
+<div class={`flex flex-wrap items-center gap-x-5 gap-y-3 ${cls}`}>
+  <a href="#demo" class="btn btn-primary">{hi ? 'मुफ़्त डेमो बुक करें' : 'Book a free demo'}<span class="arr" aria-hidden="true">→</span></a>
+  <span class="text-[0.9375rem] opacity-75">{hi ? 'सेटअप में पूरी मदद, मुफ़्त' : 'We set it up with you, free'}</span>
+</div>

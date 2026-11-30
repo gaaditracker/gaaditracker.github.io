@@ -123,7 +123,7 @@ export const home = {
     faqMore: 'See all answers',
     cta: {
       title: 'Your whole fleet. In your pocket.',
-      text: 'Owner app for you. Driver app for your team. Add your first gaadi tonight.',
+      text: 'Owner app for you. Driver app for your team. Book a free demo and we’ll set you up.',
     },
   },
 
@@ -248,7 +248,7 @@ export const home = {
     faqMore: 'सभी जवाब देखें (English)',
     cta: {
       title: 'पूरा फ़्लीट। आपकी जेब में।',
-      text: 'आपके लिए मालिक ऐप। ड्राइवर के लिए ड्राइवर ऐप। आज रात पहली गाड़ी जोड़िए।',
+      text: 'आपके लिए मालिक ऐप। ड्राइवर के लिए ड्राइवर ऐप। मुफ़्त डेमो बुक कीजिए, सेटअप हम करवाएंगे।',
     },
   },
 } as const;

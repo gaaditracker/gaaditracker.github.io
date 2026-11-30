@@ -2,7 +2,7 @@
 import { url } from '../data/site';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
-import PlayBadges from './PlayBadges.astro';
+import DemoCta from './DemoCta.astro';
 import Placeholder from './Placeholder.astro';
 import Faq from './Faq.astro';
 import Download from './Download.astro';
@@ -33,7 +33,7 @@ const resultRows = c.example.rows;
       <p class="eyebrow">{c.eyebrow}</p>
       <h1 class="mt-4 max-w-[20ch] text-[2.25rem] sm:text-[3rem] lg:text-[3.4rem]">{c.h1}</h1>
       <p class="lede mt-6">{c.answer}</p>
-      <PlayBadges class="mt-8" campaign={campaign} lang={lang} />
+      <DemoCta class="mt-8" lang={lang} />
     </div>
     <div class="flex justify-center lg:justify-end">
       <Placeholder label={`Real screenshot: Add earning (${kind})`}><DriverAddEarning kind={kind === 'taxi' ? 'cab' : kind} /></Placeholder>

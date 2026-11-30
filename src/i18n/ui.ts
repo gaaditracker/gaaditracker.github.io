@@ -24,7 +24,7 @@ export const ui = {
       { href: '/auto-rickshaw-owner-app', label: 'Auto-rickshaw owners' },
       { href: '/truck-fleet-management-app', label: 'Lorry and truck owners' },
     ],
-    getApp: 'Get the app',
+    getApp: 'Book a demo',
     menu: 'Menu',
     close: 'Close',
     theme: 'Switch light or dark theme',
@@ -39,7 +39,6 @@ export const ui = {
       { href: '/terms', label: 'Terms' },
     ],
     madeIn: 'Made in India for Indian fleets.',
-    badge: { pre: 'GET IT ON', store: 'Google Play' },
     ownerApp: 'Owner app',
     driverApp: 'Driver app',
     consent: {
@@ -63,7 +62,7 @@ export const ui = {
       { href: '/hi/auto-rickshaw-owner-app', label: 'ऑटो रिक्शा मालिक' },
       { href: '/hi/truck-fleet-management-app', label: 'लॉरी और ट्रक मालिक' },
     ],
-    getApp: 'ऐप डाउनलोड करें',
+    getApp: 'डेमो बुक करें',
     menu: 'मेन्यू',
     close: 'बंद करें',
     theme: 'लाइट या डार्क थीम बदलें',
@@ -78,7 +77,6 @@ export const ui = {
       { href: '/terms', label: 'शर्तें' },
     ],
     madeIn: 'भारत में, भारतीय गाड़ी मालिकों के लिए बना।',
-    badge: { pre: 'इस पर पाएं', store: 'Google Play' },
     ownerApp: 'मालिक का ऐप',
     driverApp: 'ड्राइवर का ऐप',
     consent: {
